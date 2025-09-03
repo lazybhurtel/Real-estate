@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Add New Property</h2>
+    
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        <strong>Please fix these errors:</strong>
+        {{ form.errors }}
+    </div>
+    {% endif %}
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary mt-3">Save Property</button>
+    </form>
+</div>
+{% endblock %}
